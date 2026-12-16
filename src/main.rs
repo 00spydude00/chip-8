@@ -33,6 +33,20 @@
 //
 // the stack is an array of 16 16-bit values, that store the address the interpreter should return
 // to when finished with a subroutine
+//
+/////////////////////
+// Instructions
+/////////////////////
+// 
+// There are 36 chip-8 native instructions (+10 for super chip-48)
+//
+// Each instruction is 2 bytes long and are stored significant-first
+//
+// In memory, these are only at even addresses
+//
+// (if there are odd-byte sprites in ram, subsequent instructions should be padded to stay even)
+//
+// See INSTRUCTIONS.md for individual instructions
 
 struct Chip {
     memory: [u8; 4096], // system memory: program uses after 0x200
@@ -53,5 +67,6 @@ struct Chip {
 }
 
 fn main() {
-    // println!("Hello, world!");
+    // TODO: graphics && sounds
+    // TODO: keyboard input
 }
