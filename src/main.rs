@@ -12,7 +12,7 @@
 // there is also a 16-bit register I usually used for memory addresses, meaning only the first 12
 // bits are typically used.
 //
-// the VF register is not used by any program. It is a flag for the interpreter.
+// the VF register is not used by any program. It is a flag register for overflow operations.
 //
 // DT and ST two special purpose 8-bit ones for sound and delay timers.
 //
@@ -47,6 +47,8 @@
 // (if there are odd-byte sprites in ram, subsequent instructions should be padded to stay even)
 //
 // See INSTRUCTIONS.md for individual instructions
+mod instructions;
+use instructions::*;
 
 struct Chip {
     memory: [u8; 4096], // system memory: program uses after 0x200
@@ -69,4 +71,6 @@ struct Chip {
 fn main() {
     // TODO: graphics && sounds
     // TODO: keyboard input
+    // 
+    jump(100);
 }
