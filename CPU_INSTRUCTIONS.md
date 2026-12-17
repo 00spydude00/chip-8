@@ -56,6 +56,7 @@ sets **Vx** to kk
 
 **Vx** += kk
 
+
 ### 8xy0 - LD Vx, Vy
 
 sets **Vx** to **Vy**
@@ -81,3 +82,5 @@ sets **Vx** to the result of bitwise **Vx** XOR **Vy**
 ### 8xy4 - ADD Vx, Vy
 
 sets **Vx** to **Vx** + **Vy**, sets **VF** to carry.
+
+
