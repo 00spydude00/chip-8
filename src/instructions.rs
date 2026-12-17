@@ -110,6 +110,10 @@ pub fn xor_reg_x_y(v: [u8; 16], reg1: u8, reg2: u8) -> [u8; 16] {
 // assigned to v
 pub fn add_reg_x_y(v: [u8; 16], reg1: u8, reg2: u8) -> [u8; 16] {
     let mut v_new: [u8; 16] = v;
+    let total: u16 = (v[reg1 as usize] + v[reg2 as usize]).into();
     v_new[reg1 as usize] += v[reg2 as usize];
+    if total > 255 {
+        v_new[0xF_usize] = 1;
+    }
     v_new
 }
