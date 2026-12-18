@@ -83,6 +83,8 @@ sets **Vx** to the result of bitwise **Vx** XOR **Vy**
 
 sets **Vx** to **Vx** + **Vy**, sets **VF** to carry.
 
+if the result is greater than 255 (8 bits), **VF** is set to 1, otherwise zero 
+
 
 ### 8xy5 - SUB Vx, Vy
 
