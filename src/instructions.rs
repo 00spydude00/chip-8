@@ -122,7 +122,7 @@ pub fn add_reg_x_y(v: [u8; 16], reg1: u8, reg2: u8) -> [u8; 16] {
 
 // 8xy5
 // assigned to v
-pub fn sub_reg_x_y(v: [u8; 16], reg1: u8, reg2: u8) -> [u8; 16] {
+pub fn sub_reg_x_minus_y(v: [u8; 16], reg1: u8, reg2: u8) -> [u8; 16] {
     let mut v_new: [u8; 16] = v;
     if v[reg1 as usize] > v[reg2 as usize] {
         v_new[0xF_usize] = 1;
@@ -139,5 +139,18 @@ pub fn shift_right_reg_x(v: [u8; 16], reg1: u8, _reg2: u8) -> [u8; 16] {
     let mut v_new: [u8; 16] = v;
     v_new[0xF_usize] = v_new[reg1 as usize] % 2;
     v_new[reg1 as usize] >>= 1;
+    v_new
+}
+
+// 8xy7
+// assigned to v
+pub fn sub_reg_y_minus_x(v: [u8; 16], reg1: u8, reg2: u8) -> [u8; 16] {
+    let mut v_new: [u8; 16] = v;
+    if v[reg1 as usize] < v[reg2 as usize] {
+        v_new[0xF_usize] = 1;
+    } else {
+        v_new[0xF_usize] = 0;
+    }
+    v_new[reg1 as usize] = v[reg2 as usize] - v[reg1 as usize];
     v_new
 }
