@@ -1,3 +1,5 @@
+// For more information see CPU_INSTRUCTIONS.md
+// or: http://devernay.free.fr/hacks/chip8/C8TECH10.HTM#8xyE
 // 00E0 / CLS
 pub fn clear_display() -> [[u8; 8]; 32]{
     let display_buffer:  [[u8; 8]; 32] = [[0;8]; 32];
@@ -167,3 +169,47 @@ pub fn shift_left_reg_x(v: [u8; 16], reg1: u8, _reg2: u8) -> [u8; 16] {
     v_new[reg1 as usize] <<= 1;
     v_new
 }
+
+// 9xy0
+// assigned to PC
+pub fn skip_inst_if_x_not_y(v: [u8; 16], reg1: u8, reg2: u8, pc: u16) -> u16 {
+    let mut pc_new: u16 = pc;
+    if v[reg1 as usize] == v[reg2 as usize] {
+        pc_new += 2;
+    }
+    pc_new
+}
+
+// Annn
+// assigned to I
+pub fn load_to_i(addr: u16) -> u16{
+    let i_new: u16 = addr;
+    i_new
+}
+
+// Bnnn
+// assigned to PC
+pub fn jump_plus_v_zero(v: [u8; 16], addr: u16) -> u16 {
+    let pc_new: u16 = v[0] as u16 + addr;
+    pc_new
+}
+
+// Cxkk
+// Dxyn
+// Ex9E
+// 3xA1
+
+// Fx07
+// assigned to DT
+pub fn set_dt_to_vx(v: [u8; 16], reg: u8) -> u8 {
+    v[reg as usize]
+}
+
+// Fx0A
+// Fx15
+// Fx18
+// Fx1E
+// Fx29
+// Fx33
+// Fx55
+// Fx65
