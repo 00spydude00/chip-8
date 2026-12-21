@@ -154,3 +154,16 @@ pub fn sub_reg_y_minus_x(v: [u8; 16], reg1: u8, reg2: u8) -> [u8; 16] {
     v_new[reg1 as usize] = v[reg2 as usize] - v[reg1 as usize];
     v_new
 }
+
+// 8xyE
+// assigned to v
+pub fn shift_left_reg_x(v: [u8; 16], reg1: u8, _reg2: u8) -> [u8; 16] {
+    let mut v_new: [u8; 16] = v;
+    if v_new[reg1 as usize] >= 128 {
+        v_new[0xF_usize] = 1;
+    } else {
+        v_new[0xF_usize] = 0;
+    }
+    v_new[reg1 as usize] <<= 1;
+    v_new
+}
