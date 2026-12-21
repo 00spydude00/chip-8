@@ -197,7 +197,7 @@ pub fn jump_plus_v_zero(v: [u8; 16], addr: u16) -> u16 {
 // Cxkk
 // Dxyn
 // Ex9E
-// 3xA1
+// ExA1
 
 // Fx07
 // assigned to DT
