@@ -57,7 +57,7 @@ struct Chip {
     i: u16,             // reg: points to memory addresses
     
     // Program Counter (PC)
-    pc: u8,             // pseudo reg: points to the address of the current instruction
+    pc: u16,             // pseudo reg: points to the address of the current instruction
    
     // Timer reg
     dt: u8,             // reg: (delay timer) decremented at 60hz until zero
