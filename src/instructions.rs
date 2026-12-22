@@ -1,3 +1,6 @@
+use std::u16;
+use rand::RngExt;
+
 // For more information see CPU_INSTRUCTIONS.md
 // or: http://devernay.free.fr/hacks/chip8/C8TECH10.HTM#8xyE
 // 00E0 / CLS
@@ -183,8 +186,7 @@ pub fn skip_inst_if_x_not_y(v: [u8; 16], reg1: u8, reg2: u8, pc: u16) -> u16 {
 // Annn
 // assigned to I
 pub fn load_to_i(addr: u16) -> u16{
-    let i_new: u16 = addr;
-    i_new
+    addr
 }
 
 // Bnnn
@@ -195,20 +197,46 @@ pub fn jump_plus_v_zero(v: [u8; 16], addr: u16) -> u16 {
 }
 
 // Cxkk
+// assigned to v
+pub fn reg_x_rand_byte(v: [u8; 16], reg: u8, byte: u8) -> [u8; 16] {
+    let mut r = rand::rng();
+    let mut v_new = v;
+    v_new[reg as usize] = r.random_range(0..=255) & byte;
+    v_new
+}
 // Dxyn
 // Ex9E
 // ExA1
 
 // Fx07
+// assigned to v
+pub fn set_vx_to_dt(v: [u8; 16], reg: u8, dt: u8) -> [u8; 16] {
+    let mut v_new = v;
+    v_new[reg as usize] = dt;
+    v_new
+}
+
+// Fx0A
+
+// Fx15
 // assigned to DT
 pub fn set_dt_to_vx(v: [u8; 16], reg: u8) -> u8 {
     v[reg as usize]
 }
 
-// Fx0A
-// Fx15
+
 // Fx18
+// assigned to ST
+pub fn set_st_to_vx(v: [u8; 16], reg: u8) -> u8 {
+    v[reg as usize]
+}
+
 // Fx1E
+// assigned to I
+pub fn add_i_vx(v: [u8; 16], reg: u8, i: u16) -> u16 {
+    v[reg as usize] as u16 + i
+}
+
 // Fx29
 // Fx33
 // Fx55
