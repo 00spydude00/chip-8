@@ -49,6 +49,7 @@
 // See INSTRUCTIONS.md for individual instructions
 mod instructions;
 use instructions::*;
+use std::collections::HashMap;
 
 struct Chip {
     memory: [u8; 4096], // system memory: program uses after 0x200
@@ -66,6 +67,10 @@ struct Chip {
     // Stack
     sp: u8,             // pseudo reg: points to top of the stack
     stack: [u16; 16],   // memory: program stack.
+    
+    // This is a map representation of the keyboard where keys are keys and whether they are pressed
+    // is a boolean, updated every frame
+    keyboard: HashMap<u8, bool>, // keboard
 }
 
 fn main() {
