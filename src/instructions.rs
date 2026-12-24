@@ -1,4 +1,4 @@
-use std::u16;
+use std::{collections::HashMap, u16};
 use rand::RngExt;
 
 // For more information see CPU_INSTRUCTIONS.md
@@ -174,7 +174,7 @@ pub fn shift_left_reg_x(v: [u8; 16], reg1: u8, _reg2: u8) -> [u8; 16] {
 }
 
 // 9xy0
-// assigned to PC
+// assigned to pc
 pub fn skip_inst_if_x_not_y(v: [u8; 16], reg1: u8, reg2: u8, pc: u16) -> u16 {
     let mut pc_new: u16 = pc;
     if v[reg1 as usize] == v[reg2 as usize] {
@@ -190,7 +190,7 @@ pub fn load_to_i(addr: u16) -> u16{
 }
 
 // Bnnn
-// assigned to PC
+// assigned to pc
 pub fn jump_plus_v_zero(v: [u8; 16], addr: u16) -> u16 {
     let pc_new: u16 = v[0] as u16 + addr;
     pc_new
@@ -205,7 +205,17 @@ pub fn reg_x_rand_byte(v: [u8; 16], reg: u8, byte: u8) -> [u8; 16] {
     v_new
 }
 // Dxyn
+
 // Ex9E
+// assigned to pc
+pub fn skip_pressed_reg_x(v: [u8; 16], reg: u8, pc: u16, keyboard: HashMap<u8, bool>) -> u16 {
+    let mut pc_new = pc;
+    let key = keyboard.get(&v[reg as usize]);
+    if key.is_some_and(|key| *key) {
+        pc_new += 2;
+    }
+    pc_new
+}
 // ExA1
 
 // Fx07
