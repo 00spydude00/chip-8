@@ -18,12 +18,12 @@ and moves the **SP** (stack pointer) to the next one down
 
 ### 1nnn - JP _addr_
 
-Interpreter sets the program counter to address nnn
+Interpreter sets the program counter to address *nnn*
 
 
 ### 2nnn - CALL _addr_
 
-Calls the subroutine at nnn
+Calls the subroutine at *nnn*
 
 increment the stack pointer, then puts **PC**'s value to the top of the stack. 
 
@@ -126,7 +126,7 @@ Loads the given *addr* into **I**
 
 ### Bnnn - JP V0, addr
 
-Jump to location nnn + **V0**
+Jump to location *nnn* + **V0**
 
 **PC** is set to *addr* + **V0**
 
