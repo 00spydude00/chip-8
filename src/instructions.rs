@@ -1,4 +1,4 @@
-use std::{collections::HashMap, u16};
+use std::collections::HashMap;
 use rand::RngExt;
 
 // For more information see CPU_INSTRUCTIONS.md
@@ -204,6 +204,7 @@ pub fn reg_x_rand_byte(v: [u8; 16], reg: u8, byte: u8) -> [u8; 16] {
     v_new[reg as usize] = r.random_range(0..=255) & byte;
     v_new
 }
+
 // Dxyn
 
 // Ex9E
@@ -216,6 +217,7 @@ pub fn skip_pressed_reg_x(v: [u8; 16], reg: u8, pc: u16, keyboard: HashMap<u8, b
     }
     pc_new
 }
+
 // ExA1
 
 // Fx07
