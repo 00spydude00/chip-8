@@ -219,6 +219,15 @@ pub fn skip_pressed_reg_x(v: [u8; 16], reg: u8, pc: u16, keyboard: HashMap<u8, b
 }
 
 // ExA1
+// assigned to pc
+pub fn skip_not_pressed_reg_x(v: [u8; 16], reg: u8, pc: u16, keyboard: HashMap<u8, bool>) -> u16 {
+    let mut pc_new = pc;
+    let key = keyboard.get(&v[reg as usize]);
+    if key.is_some_and(|key| !*key) {
+        pc_new += 2;
+    }
+    pc_new
+}
 
 // Fx07
 // assigned to v
