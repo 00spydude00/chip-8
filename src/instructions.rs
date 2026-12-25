@@ -4,7 +4,7 @@ use rand::RngExt;
 // For more information see CPU_INSTRUCTIONS.md
 // or: http://devernay.free.fr/hacks/chip8/C8TECH10.HTM#8xyE
 // 00E0 / CLS
-pub fn clear_display() -> [[u8; 8]; 32]{
+pub fn clear_display() -> [[u8; 8]; 32] {
     let display_buffer:  [[u8; 8]; 32] = [[0;8]; 32];
     display_buffer
 }
